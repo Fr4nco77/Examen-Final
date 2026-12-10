@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Cuánto vas a pagar de luz?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="encabezado">
+      <nav class="contenedor barra">
+        <span class="marca">Wattio</span>
+        <div class="menu">
+          <a href="#calculadora">Calculadora</a>
+          <a href="#como">Cómo funciona</a>
+          <a href="#consejos" id="consejos">Consejos</a>
+        </div>
+      </nav>
+      <div class="contenedor portada">
+        <div>
+          <h1 id="titulo">¿Cuánto vas a pagar de luz?</h1>
+          <p class="bajada">
+            Ingresá el precio del kWh, sumá tus electrodomésticos y calculá tu
+            estimado mensual antes de que llegue la factura.
+          </p>
+          <div style="display: flex; margin-top: 40px">
+            <a href="#calculadora" class="callTo" style="background: var(--luz)"
+              >Calcular ahora ->
+            </a>
+            <a href="#como" class="callTo">Ver cómo funciona</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            src="public/portada.jpeg"
+            alt="Ilustración de una casa junto a un gráfico de consumo eléctrico"
+            width="480"
+            height="360"
+          />
+          <figcaption hidden>Conocé tu consumo aparato por aparato.</figcaption>
+        </figure>
+      </div>
+    </header>
+    <main class="contenedor">
+      <section id="calculadora" class="tarjeta">
+        <h2>Calculá tu consumo</h2>
+        <p>
+          Completá todos los campos. El resultado es una estimación: no incluye
+          cargos fijos ni impuestos.
+        </p>
+
+        <div class="espacio">
+          <form id="formulario">
+            <label
+              >Precio del kWh ($)
+              <input type="number" id="precio" min="0" step="any" required />
+            </label>
+            <label
+              >Días a calcular
+              <input
+                type="number"
+                id="dias"
+                min="1"
+                max="31"
+                value="30"
+                required
+              />
+            </label>
+
+            <div id="lista-aparatos">
+              <fieldset class="aparato">
+                <legend>Aparato</legend>
+                <label
+                  >Nombre
+                  <input
+                    type="text"
+                    class="nombre"
+                    placeholder="Televisor"
+                    required
+                  />
+                </label>
+                <label
+                  >Potencia (W)
+                  <input
+                    type="number"
+                    class="potencia"
+                    min="1"
+                    step="any"
+                    placeholder="100"
+                    required
+                  />
+                </label>
+                <label
+                  >Cantidad
+                  <input
+                    type="number"
+                    class="cantidad"
+                    min="1"
+                    step="1"
+                    value="1"
+                    required
+                  />
+                </label>
+                <label
+                  >Horas por día
+                  <input
+                    type="number"
+                    class="horas"
+                    min="0.1"
+                    max="24"
+                    step="any"
+                    placeholder="5"
+                    required
+                  />
+                </label>
+              </fieldset>
+            </div>
+
+            <button type="button" id="boton-agregar">Agregar aparato</button>
+            <button type="submit">Calcular consumo</button>
+            <button type="button" id="boton-limpiar">Limpiar</button>
+          </form>
+
+          <aside class="panel">
+            <div id="resultado" class="hide" aria-live="polite"></div>
+            <div class="vacio">
+              <h3>Tu resumen</h3>
+              <p>
+                Completá los datos y tocá “Calcular consumo” para ver el costo
+                estimado y qué aparato gasta más.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="columnas">
+        <section id="como" class="tarjeta">
+          <h2>Cómo se calcula</h2>
+          <p>
+            El consumo de un aparato depende de su potencia (en watts) y del
+            tiempo que está encendido. La factura lo mide en kilovatios hora
+            (kWh).
+          </p>
+          <ol>
+            <li>Buscá el precio del kWh en tu factura de luz.</li>
+            <li>Mirá la potencia en la etiqueta de cada aparato.</li>
+            <li>Cargá cuántas horas por día lo usás.</li>
+            <li>Tocá “Calcular consumo”.</li>
+          </ol>
+          <p>
+            <a
+              href="https://es.wikipedia.org/wiki/Kilovatio-hora"
+              target="_blank"
+              rel="noopener"
+              >Qué es un kWh</a
+            >
+          </p>
+        </section>
+        <section id="consejos" class="tarjeta">
+          <h2>Consejos para ahorrar</h2>
+          <p>Pequeños cambios de hábito pueden bajar el consumo del mes.</p>
+          <ul>
+            <li>Usá lámparas LED.</li>
+            <li>Desenchufá los aparatos que quedan en espera.</li>
+            <li>Poné el aire acondicionado en 24 °C.</li>
+            <li>Lavá la ropa con carga completa y agua fría.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="contenedor pie">
+        <div>
+          <span class="marca">Wattio</span>
+          <p>
+            Estimaciones simples para entender y reducir tu consumo eléctrico.
+          </p>
+        </div>
+        <div>
+          <h2>Navegación</h2>
+          <a href="#calculadora">Calculadora</a>
+          <a href="#como">Cómo funciona</a>
+          <a href="#consejos">Consejos</a>
+        </div>
+        <div>
+          <h2>Recursos</h2>
+          <a
+            href="https://es.wikipedia.org/wiki/Kilovatio-hora"
+            target="_blank"
+            rel="noopener"
+            >Qué es un kWh</a
+          >
+          <a
+            href="https://es.wikipedia.org/wiki/Kilovatio-hora"
+            target="_blank"
+            rel="noopener"
+            >Franco Carreras (GitHub)</a
+          >
+          <a
+            href="https://es.wikipedia.org/wiki/Kilovatio-hora"
+            target="_blank"
+            rel="noopener"
+            >README.md</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
