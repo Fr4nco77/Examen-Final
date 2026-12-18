@@ -9,7 +9,20 @@ const aparatoInicial = listaAparatos.innerHTML;
 
 function agregarAparato() {
   listaAparatos.insertAdjacentHTML("beforeend", aparatoInicial);
-  resultado.classList.add("hide");
+  ocultarResultado();
+}
+
+function eliminarAparato(e) {
+  const botonEliminar = e.target.closest(".boton-eliminar");
+
+  if (!botonEliminar) return;
+
+  const aparato = botonEliminar.closest(".aparato");
+
+  if (!aparato) return;
+
+  aparato.remove();
+  ocultarResultado();
 }
 
 function calcularConsumo(potencia, cantidad, horas, dias) {
@@ -29,6 +42,11 @@ function usaNotacionInvalida(texto) {
 function mostrar(contenido) {
   resultado.innerHTML = contenido;
   resultado.classList.remove("hide");
+}
+
+function ocultarResultado() {
+  resultado.innerHTML = "";
+  resultado.classList.add("hide");
 }
 
 function calcularTotal(e) {
@@ -60,6 +78,11 @@ function calcularTotal(e) {
   let total = 0;
   let detalle = "";
   const consumos = [];
+
+  if (aparatos.length === 0) {
+    mostrar("<p>Agregá al menos un aparato para calcular el consumo.</p>");
+    return;
+  }
 
   for (const aparato of aparatos) {
     const nombre = aparato.querySelector(".nombre").value.trim();
@@ -112,10 +135,10 @@ function calcularTotal(e) {
 function limpiarFormulario() {
   formulario.reset();
   listaAparatos.innerHTML = aparatoInicial;
-  resultado.innerHTML = "";
-  resultado.classList.add("hide");
+  ocultarResultado();
 }
 
 formulario.addEventListener("submit", calcularTotal);
 botonAgregar.addEventListener("click", agregarAparato);
+listaAparatos.addEventListener("click", eliminarAparato);
 botonLimpiar.addEventListener("click", limpiarFormulario);

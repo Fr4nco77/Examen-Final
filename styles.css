@@ -210,6 +210,27 @@ main.contenedor {
 .aparato legend {
   grid-column: 1 / -1;
 }
+
+.aparato legend {
+  grid-column: 1 / -1;
+}
+
+.boton-eliminar {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin: 0;
+  padding: 8px 14px;
+  border-color: #e7caca;
+  color: #9b3434;
+  background: #fffafa;
+  font-size: 0.85rem;
+}
+
+.boton-eliminar:hover {
+  border-color: #9b3434;
+  background: #fff1f1;
+}
+
 .importe {
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 3.2rem);
