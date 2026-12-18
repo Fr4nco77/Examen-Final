@@ -295,7 +295,7 @@ main.contenedor {
   .panel {
     position: static;
   }
-  #consejos {
+  #consejo {
     display: none;
   }
 }
