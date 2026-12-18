@@ -5,6 +5,7 @@
 Página web que estima el consumo eléctrico de un hogar. El usuario carga el precio del kWh, la cantidad de días y sus electrodomésticos, y obtiene el consumo y el costo de cada uno y el total. El objetivo es ayudar a entender en qué se va la electricidad y cómo ahorrar.
 
 El resultado es una estimación: no incluye cargos fijos ni impuestos.
+URL: https://fr4nco77.github.io/Examen-Final/
 
 ## Autor
 
