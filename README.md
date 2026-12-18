@@ -6,6 +6,8 @@ Página web que estima el consumo eléctrico de un hogar. El usuario carga el pr
 
 El resultado es una estimación: no incluye cargos fijos ni impuestos.
 
+URL: https://fr4nco77.github.io/Examen-Final/
+
 ## Autor
 
 Franco Carreras
